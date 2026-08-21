@@ -1,13 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beer — Computer Engineering</title>
+
+<!-- =========================================
+     SEO & META TAGS (Social Preview)
+     ========================================= -->
+<title>Beer (Noppakorn) — Computer Engineering</title>
+<meta name="description" content="Portfolio of Noppakorn B. (Beer), a Computer Engineering student building across Software, Embedded IoT, Robotics, and Security.">
+<meta name="keywords" content="Noppakorn, Portfolio, Computer Engineering, Software, IoT, Robotics, Cybersecurity, Kasetsart University">
+<meta name="author" content="Noppakorn Bunnsittesophon">
+
+<!-- Open Graph / Facebook / LINE -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://legendsl3eel2.github.io/portfolio/">
+<meta property="og:title" content="Beer (Noppakorn) — Computer Engineering">
+<meta property="og:description" content="Builder across Software, Embedded IoT, Robotics & Security. 2nd Year CpE at Kasetsart University.">
+<!--
+  ⚠️ TODO — NO PREVIEW IMAGE YET.
+  og:image / twitter:image tags are intentionally OMITTED below because there is
+  no og-preview.jpg file yet. Sharing this link on LINE/Facebook/Twitter right now
+  will show a text-only preview (no broken-image icon, which is the safe default).
+  When you have a cover image: upload it to the repo (e.g. /assets/og-preview.jpg),
+  then add back:
+    <meta property="og:image" content="https://legendsl3eel2.github.io/portfolio/assets/og-preview.jpg">
+    <meta property="twitter:image" content="https://legendsl3eel2.github.io/portfolio/assets/og-preview.jpg">
+  Recommended size: 1200x630px.
+-->
+<meta property="twitter:card" content="summary">
+<meta property="twitter:url" content="https://legendsl3eel2.github.io/portfolio/">
+<meta property="twitter:title" content="Beer (Noppakorn) — Computer Engineering">
+<meta property="twitter:description" content="Builder across Software, Embedded IoT, Robotics & Security. 2nd Year CpE at Kasetsart University.">
+
 <!-- Inline SVG Favicon -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0B0E14;
@@ -20,6 +49,8 @@
     --amber-dim: rgba(255, 176, 0, 0.2);
     --teal: #4FD1C5;
     --teal-dim: rgba(79, 209, 197, 0.2);
+    --violet: #9B87F5;
+    --violet-dim: rgba(155, 135, 245, 0.2);
     --spotlight-color: rgba(255, 176, 0, 0.03);
   }
   
@@ -35,7 +66,7 @@
     position: relative;
   }
 
-  /* Interactive Mouse Spotlight Background */
+  /* Spotlight Follows Mouse */
   #spotlight {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -48,7 +79,7 @@
   ::selection { background: var(--amber); color: #0B0E14; }
   a { color: inherit; text-decoration: none; transition: all 0.2s ease; }
 
-  /* PCB trace background texture */
+  /* Circuit Trace Grid */
   .traces {
     position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.25;
     background-image:
@@ -59,10 +90,10 @@
     -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 20%, transparent 75%);
   }
 
-  .wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  .wrap { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 0 24px; }
 
-  /* ---------- HERO / TERMINAL ---------- */
-  header.hero { padding: 8vh 0 56px; min-height: 80vh; display: flex; flex-direction: column; justify-content: center;}
+  /* ---------- HERO SECTION ---------- */
+  header.hero { padding: 6vh 0 48px; min-height: 75vh; display: flex; flex-direction: column; justify-content: center;}
   
   .term {
     background: var(--surface);
@@ -78,7 +109,7 @@
     background: rgba(22, 27, 37, 0.8);
     border-bottom: 1px solid var(--line);
   }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: #3a4150; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
   .dot.red { background: #FF5F56; }
   .dot.yellow { background: #FFBD2E; }
   .dot.green { background: #27C93F; }
@@ -92,31 +123,28 @@
   .term-body {
     padding: 24px 20px 28px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
+    font-size: 13.5px;
     color: #B7C0CE;
-    min-height: 210px;
+    min-height: 220px;
     position: relative;
   }
   .term-body .prompt { color: var(--teal); font-weight: bold; }
   .term-body .cmd { color: var(--amber); }
   .term-line { white-space: pre-wrap; margin-bottom: 4px; }
   
-  /* Blinking cursor fixed */
   .cursor {
     display: inline-block; width: 8px; height: 16px; background: var(--amber);
     vertical-align: -3px; animation: blink 1s step-end infinite;
   }
   @keyframes blink { 50% { opacity: 0; } }
 
-  /* Glitch Text Effect for Hero Name */
   .hero-name {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: clamp(34px, 7vw, 58px);
+    font-size: clamp(34px, 7vw, 56px);
     letter-spacing: -0.02em;
-    margin-top: 32px;
+    margin-top: 28px;
     color: var(--text);
-    position: relative;
     display: inline-block;
   }
   .hero-name .amber { color: var(--amber); }
@@ -134,14 +162,22 @@
     100% { transform: translate(0) }
   }
 
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--amber);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
   .hero-tag {
-    margin-top: 12px;
-    font-size: 17px;
+    margin-top: 10px;
+    font-size: 15.5px;
     color: var(--muted);
-    max-width: 60ch;
+    max-width: 65ch;
   }
   .hero-meta {
-    margin-top: 24px;
+    margin-top: 20px;
     display: flex; flex-wrap: wrap; gap: 10px;
   }
   .chip {
@@ -155,9 +191,9 @@
     backdrop-filter: blur(4px);
     transition: border-color 0.3s, color 0.3s;
   }
-  .chip:hover { border-color: var(--teal); color: var(--teal); cursor: default;}
+  .chip:hover { border-color: var(--teal); color: var(--teal); }
 
-  /* ---------- SECTION LABEL & ANIMATIONS ---------- */
+  /* ---------- SECTION BASE ---------- */
   .sec-label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
@@ -174,17 +210,16 @@
   
   .sec-title {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 600;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
-  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
 
-  /* Scroll Reveal Class */
   .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
   .reveal.active { opacity: 1; transform: translateY(0); }
 
-  /* ---------- SKILLS: DYNAMIC MULTIMETER ---------- */
+  /* ---------- SKILLS ---------- */
   .skill-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -194,7 +229,7 @@
     background: rgba(16, 20, 28, 0.6);
     border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 24px;
+    padding: 22px;
     transition: transform 0.3s ease, border-color 0.3s ease;
     backdrop-filter: blur(10px);
   }
@@ -210,7 +245,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px; color: var(--muted);
     text-transform: uppercase; letter-spacing: 0.08em;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     display: block;
   }
   
@@ -218,38 +253,37 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 8px 0;
     border-top: 1px dashed var(--line);
-    font-size: 14px;
+    font-size: 13.5px;
   }
   .meter-row:first-of-type { border-top: none; }
   .meter-row .lbl { color: var(--text); }
   
-  /* Fixed Skill indicator (No hardcoded 65px width) */
   .skill-bar-container { display: flex; align-items: center; gap: 12px; flex-shrink: 0;}
   .skill-lvl-text { 
     font-family: 'JetBrains Mono', monospace; 
     font-size: 10px; 
     color: var(--muted); 
-    min-width: 75px; /* Flexible instead of hardcoded width */
+    min-width: 75px; 
     text-align: right;
   }
   .ticks { display: flex; gap: 3px; }
   .tick { width: 6px; height: 14px; background: var(--line); border-radius: 2px; transition: background 0.3s ease;}
   .tick.on { background: var(--amber); box-shadow: 0 0 8px var(--amber-dim);}
   .skill-card:nth-child(2) .tick.on { background: var(--teal); box-shadow: 0 0 8px var(--teal-dim);}
+  .skill-card:nth-child(3) .tick.on { background: var(--violet); box-shadow: 0 0 8px var(--violet-dim);}
 
-  /* ---------- PROJECTS ---------- */
-  #project-container { display: flex; flex-direction: column; gap: 16px; }
+  /* ---------- PROJECTS & AWARDS ---------- */
+  .grid-list { display: flex; flex-direction: column; gap: 16px; }
   
   .proj {
     border: 1px solid var(--line);
     background: rgba(16, 20, 28, 0.4);
     border-radius: 12px;
-    padding: 28px;
+    padding: 24px 26px;
     position: relative;
     transition: all 0.3s ease;
     overflow: hidden;
   }
-  /* Hover Glow Effect */
   .proj::before {
     content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 100%; background: var(--amber);
     transform: scaleY(0); transition: transform 0.3s ease; transform-origin: bottom;
@@ -259,20 +293,20 @@
   
   .proj-top {
     display: flex; justify-content: space-between; align-items: flex-start;
-    gap: 16px; flex-wrap: wrap;
-    margin-bottom: 12px;
+    gap: 14px; flex-wrap: wrap;
+    margin-bottom: 10px;
   }
   .proj h3 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 20px; font-weight: 600;
+    font-size: 19px; font-weight: 600;
   }
   .proj-stack {
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px; color: var(--teal);
-    display: flex; flex-wrap: wrap; gap: 8px;
+    display: flex; flex-wrap: wrap; gap: 6px;
   }
-  .proj p { color: var(--muted); font-size: 15px; max-width: 70ch; margin-bottom: 16px;}
-  
+  .proj p { color: var(--muted); font-size: 14.5px; max-width: 72ch; margin-bottom: 14px;}
+
   .proj-links { display: flex; gap: 12px; }
   .proj-links a {
     font-family: 'JetBrains Mono', monospace; font-size: 12px;
@@ -282,60 +316,72 @@
   }
   .proj-links a:hover { border-color: var(--amber); color: var(--amber); background: transparent;}
 
+  /* ---------- AWARDS / CERTIFICATES BADGES ---------- */
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+  }
+  .badge-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+    transition: all 0.2s ease;
+  }
+  .badge-card:hover { border-color: var(--amber); }
+  .badge-title { font-weight: 600; font-size: 14.5px; color: var(--text); margin-bottom: 4px; }
+  .badge-org { font-size: 12.5px; color: var(--amber); font-family: 'JetBrains Mono', monospace; margin-bottom: 6px; display: block;}
+  .badge-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
   /* ---------- EDUCATION ---------- */
   .edu-row {
     display: flex; justify-content: space-between; align-items: baseline;
     gap: 16px; flex-wrap: wrap;
-    padding: 20px 0;
+    padding: 18px 0;
     border-top: 1px dashed var(--line);
   }
   .edu-row:first-of-type { border-top: none; }
   .edu-row .l { font-weight: 600; font-size: 16px; }
   .edu-row .r {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px; color: var(--amber);
+    font-size: 12.5px; color: var(--amber);
     background: var(--amber-dim); padding: 4px 10px; border-radius: 999px;
   }
-  .edu-desc { color: var(--muted); font-size: 14px; margin-top: 8px; display: block;}
+  .edu-desc { color: var(--muted); font-size: 13.5px; margin-top: 6px; display: block;}
 
   /* ---------- CONTACT ---------- */
   footer {
-    padding: 72px 0 100px;
+    padding: 64px 0 90px;
     text-align: center;
-    position: relative;
   }
   .contact-links {
-    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
-    margin-top: 32px;
+    display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+    margin-top: 28px;
   }
   .contact-links a {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    padding: 12px 24px;
+    font-size: 13.5px;
+    padding: 12px 22px;
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--text);
     background: var(--surface);
     transition: all 0.3s cubic-bezier(.25,.8,.25,1);
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
   }
   .contact-links a:hover { 
     border-color: var(--amber); 
     color: var(--bg); 
     background: var(--amber);
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px var(--amber-dim);
   }
 
-  /* Responsive Adjustments (Fixed Mobile Spacing) */
   @media(max-width: 768px) {
-    header.hero { padding: 12vh 0 40px; min-height: auto;}
+    header.hero { padding: 10vh 0 32px; min-height: auto;}
     .term-body { min-height: 180px; font-size: 12px;}
-    .hero-name { font-size: 40px; }
-    .sec-title { font-size: 26px; }
-    section { padding: 48px 0; }
-    
-    /* แก้ไขปัญหา UI 5 ขีดเบียดกันบนจอมือถือ */
+    .hero-name { font-size: 38px; }
+    .sec-title { font-size: 24px; }
+    section { padding: 44px 0; }
     .skill-card { padding: 16px; }
     .skill-bar-container { gap: 8px; }
     .skill-lvl-text { min-width: 65px; font-size: 9px;}
@@ -351,11 +397,10 @@
 </head>
 <body>
 
-<!-- Dynamic Background Elements -->
 <div id="spotlight"></div>
 <div class="traces"></div>
 
-<div class="wrap">
+<main class="wrap">
   <header class="hero">
     <div class="term">
       <div class="term-bar">
@@ -364,143 +409,189 @@
         <div class="dot green"></div>
         <span class="term-title">beer@kasetsart:~/portfolio</span>
       </div>
-      <div class="term-body" id="termBody">
-        <!-- JS will populate terminal here -->
-      </div>
+      <div class="term-body" id="termBody"></div>
     </div>
 
-    <h1 class="hero-name">Beer <span class="amber">.</span></h1>
-    <p class="hero-tag">Computer Engineering student — building across software, security, and hardware. Comfortable reading a datasheet, a Burp Suite log, and a stack trace in the same afternoon.</p>
+    <h1 class="hero-name">Noppakorn B. <span class="amber">.</span></h1>
+    <div class="hero-sub">// Beer (นายนพกร บุญสิทธิโสภณ)</div>
+    <p class="hero-tag">Computer Engineering student @ Kasetsart University — Builder across Software, Embedded IoT, Robotics & Security. "ถึงผมจะเริ่มช้าและค้นพบตัวเองช้า แต่เมื่อผมเจอแล้วผมจะเต็มที่กับมัน"</p>
     <div class="hero-meta">
       <span class="chip">🎓 KU Sriracha (CpE Year 2)</span>
-      <span class="chip">🛡️ Security Enthusiast</span>
-      <span class="chip">⚡ Available for freelance</span>
+      <span class="chip">🤖 Robotics & IoT Builder</span>
+      <span class="chip">🛡️ Pentest Enthusiast</span>
+      <span class="chip">⚡ Open for Freelance</span>
     </div>
   </header>
 
+  <!-- 01 SKILLS -->
   <section id="skills" class="reveal">
     <div class="sec-label">01 — capabilities</div>
     <h2 class="sec-title">What I work with</h2>
-    <div class="skill-grid" id="skills-container">
-      <!-- Skills rendered via JS -->
-    </div>
+    <div class="skill-grid" id="skills-container"></div>
   </section>
 
+  <!-- 02 PROJECTS -->
   <section id="projects" class="reveal">
     <div class="sec-label">02 — projects</div>
-    <h2 class="sec-title">Things I've built</h2>
-    <div id="project-container">
-       <!-- Projects rendered via JS -->
-    </div>
+    <h2 class="sec-title">Featured Projects</h2>
+    <div class="grid-list" id="project-container"></div>
   </section>
 
+  <!-- 03 COMPETITIONS & ACHIEVEMENTS -->
+  <section id="achievements" class="reveal">
+    <div class="sec-label">03 — competitions & honors</div>
+    <h2 class="sec-title">Competitions & Certificates</h2>
+    <div class="badge-grid" id="badge-container"></div>
+  </section>
+
+  <!-- 04 EDUCATION -->
   <section id="education" class="reveal">
-    <div class="sec-label">03 — education</div>
-    <h2 class="sec-title">Background</h2>
+    <div class="sec-label">04 — education</div>
+    <h2 class="sec-title">Academic Background</h2>
     <div class="edu-row">
       <div>
         <span class="l">B.Eng. Computer Engineering</span>
-        <span class="edu-desc">Kasetsart University, Sriracha Campus</span>
+        <span class="edu-desc">Kasetsart University, Sriracha Campus (2024 — Present)</span>
         <span class="edu-desc">Coursework: Data Structures, Digital Systems, Electronics, Engineering Mathematics</span>
       </div>
-      <span class="r">2024 — Present (Year 2)</span>
+      <span class="r">Year 2</span>
+    </div>
+    <div class="edu-row">
+      <div>
+        <span class="l">High School Diploma (Science-Math-Technology)</span>
+        <span class="edu-desc">Suksanariwittaya School (โรงเรียนศึกษานารีวิทยา)</span>
+        <span class="edu-desc">แผนการเรียนวิทย์-คณิต-เทคโนโลยี</span>
+      </div>
+      <span class="r">Graduated 2024</span>
     </div>
   </section>
 
+  <!-- 05 CONTACT -->
   <footer class="reveal">
-    <div class="sec-label" style="justify-content:center;">04 — contact</div>
+    <div class="sec-label" style="justify-content:center;">05 — contact</div>
     <h2 class="sec-title" style="text-align:center;">Let's build something</h2>
     <div class="contact-links">
-      <a href="mailto:noppakorn2709@gmail.com" target="_blank">✉️ noppakorn2709@gmail.com</a>
-      <a href="https://github.com/Legendsl3eel2" target="_blank">💻 github: Legendsl3eel2</a>
-      <a href="https://line.me/ti/p/~hjjjhg" target="_blank">💬 LINE: hjjjhg</a> 
+      <a href="mailto:noppakorn2709@gmail.com" target="_blank" aria-label="Send an email to Noppakorn">✉️ noppakorn2709@gmail.com</a>
+      <a href="https://github.com/Legendsl3eel2" target="_blank" aria-label="Visit Noppakorn's GitHub Profile">💻 github: Legendsl3eel2</a>
+      <a href="https://line.me/ti/p/~hjjjhg" target="_blank" aria-label="Contact Noppakorn via LINE">💬 LINE: hjjjhg</a> 
     </div>
   </footer>
-</div>
+</main>
 
 <script>
   /* =========================================
-     1. MOCK DATA (Realistic 5-Level Scale)
+     DATA STORE (Unified Profile Data)
      ========================================= */
   const portfolioData = {
     skills: [
       {
-        category: "Software",
-        domain: "build & automate",
+        category: "Software & Web",
+        domain: "code & deploy",
         items: [
-          { name: "C++", level: 3, label: "Capable" },
-          { name: "Node.js", level: 2, label: "Familiar" },
-          { name: "API Integration", level: 3, label: "Capable" },
-          { name: "Web (Front/Back)", level: 2, label: "Familiar" }
+          { name: "C / C++", level: 3, label: "Capable" },
+          { name: "Python / Node.js", level: 2, label: "Familiar" },
+          { name: "React / HTML / CSS", level: 2, label: "Familiar" },
+          { name: "API & SQLite", level: 3, label: "Capable" }
         ]
       },
       {
-        category: "Security",
-        domain: "probe & verify",
+        category: "Hardware & IoT",
+        domain: "build & circuit",
+        items: [
+          { name: "Arduino / ESP32", level: 3, label: "Capable" },
+          { name: "Circuit Design & Wiring", level: 3, label: "Capable" },
+          { name: "3D Blender Modeling", level: 2, label: "Familiar" },
+          { name: "Soldering & PCB Assembly", level: 3, label: "Capable" }
+        ]
+      },
+      {
+        category: "Security & Tools",
+        domain: "test & verify",
         items: [
           { name: "Burp Suite", level: 2, label: "Familiar" },
           { name: "nuclei / dirsearch", level: 2, label: "Familiar" },
-          { name: "Recon Workflow", level: 2, label: "Familiar" },
-          { name: "Web Pentesting", level: 2, label: "Familiar" }
-        ]
-      },
-      {
-        category: "Hardware",
-        domain: "solder & wire",
-        items: [
-          { name: "PCB Assembly", level: 2, label: "Familiar" },
-          { name: "Soldering", level: 3, label: "Capable" },
-          { name: "Digital Systems", level: 2, label: "Familiar" },
-          { name: "Embedded Basics", level: 1, label: "Basic" }
+          { name: "Git / GitHub Workflow", level: 3, label: "Capable" },
+          { name: "Linux / Terminal Recon", level: 2, label: "Familiar" }
         ]
       }
     ],
     projects: [
       {
-        title: "Algorithmic Trading Bot",
-        stack: ["C++", "Finnhub API", "Twelve Data", "Gemini API"],
-        description: "A backtesting engine paired with a multi-persona market-analysis framework (APEX). Pulls live market data, runs AI-assisted analysis, and pushes signals straight to LINE.",
+        title: "Mala Thod Ordering Web App (หมาล่าทอด ไฟลุก)",
+        stack: ["React", "State Management", "Local/Shared Storage API", "Responsive UI"],
+        description: "ระบบสั่งอาหารหมาล่าทอดแบบเรียลไทม์ รองรับทั้งฝั่งลูกค้า (เลือกโต๊ะผ่าน QR, จัดการตะกร้า, เช็คสินค้าหมด) และฝั่งครัว/แอดมิน (คิวออเดอร์ 3 สถานะ พร้อมสวิตช์เปิด-ปิดเมนูทันที)",
         links: [
-            { text: "View Details", url: "#" }
+          { text: "View Source", url: "https://github.com/Legendsl3eel2/MalaPJWA" }
         ]
       },
       {
-        title: "FinanceBot",
-        stack: ["Node.js", "SQLite", "LINE Messaging API", "Railway"],
-        description: "A LINE chatbot for everyday income and expense tracking, deployed on Railway — built to make personal budgeting as easy as sending a chat message.",
-        links: [
-            { text: "GitHub", url: "#" },
-            { text: "Live Demo", url: "#" }
-        ]
-      },
-      {
-        title: "Authorized Web Pentest",
-        stack: ["nuclei", "dirsearch", "Burp Suite"],
-        description: "Ran a permissioned security assessment on a live website — vulnerability scanning, endpoint discovery, and manual verification of findings.",
+        title: "Solar PowerBox พลังงานแสงอาทิตย์ (Clean Energy)",
+        stack: ["Blender 3D", "Solar Cell Circuit", "Inverter", "Hardware Assembly"],
+        description: "กล่องพลังงานสำรองพกพาสำหรับตั้งแคมป์ ออกแบบโมเดลด้วย Blender วางระบบวงจรแปลงไฟ Solar Charge Controller และ Inverter ประหยัดค่าใช้จ่ายได้จริง 2,000-3,000 บาท ใช้งานได้ยาวนาน 1 สัปดาห์",
         links: []
+      },
+      {
+        title: "Algorithmic Trading Bot & Framework",
+        stack: ["C++", "Finnhub API", "Twelve Data", "Gemini API"],
+        description: "เครื่องยนต์ทดสอบกลยุทธ์ย้อนหลัง (Backtesting Engine) ผสานการวิเคราะห์ข้อมูลตลาดด้วย AI และแจ้งเตือนสัญญาณการซื้อขายผ่าน LINE Messaging API",
+        links: []
+      },
+      {
+        title: "Personal Finance LINE Chatbot",
+        stack: ["Node.js", "SQLite", "LINE Messaging API", "Railway"],
+        description: "บอทบันทึกรายรับ-รายจ่ายส่วนตัวผ่าน LINE เพื่อการจัดการงบประมาณที่ง่ายและรวดเร็ว",
+        links: [
+          { text: "View Source", url: "https://github.com/Legendsl3eel2/FinanceBot" }
+        ]
       },
       {
         title: "RC390 AI Mechanic Assistant",
         stack: ["Prompt Engineering", "Technical Docs API"],
-        description: "An AI assistant built from a full spec extraction of the KTM RC390 owner's manual, for fast, accurate answers during maintenance work.",
+        description: "ผู้ช่วยตอบคำถามงานช่างและข้อมูลทางเทคนิคของมอเตอร์ไซค์ KTM RC390 ดึงข้อมูลโดยตรงจากคู่มือเจ้าของรถ",
         links: []
+      }
+    ],
+    achievements: [
+      {
+        title: "🥉 รางวัลเหรียญทองแดง งานศิลปหัตถกรรมนักเรียน",
+        org: "สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 1",
+        desc: "การแข่งขันโครงงานวิทยาศาสตร์ประเภทสิ่งประดิษฐ์ (กล่องพลังงานสำรองพลังงานสะอาด)"
       },
       {
-        title: "AIESEC — Social Case Comp 2026",
-        stack: ["Strategy", "Market Analysis"],
-        description: "Five-person cross-university team on the EF Education First track — reimagining EF's positioning for Gen Z using Thailand market data.",
-        links: []
+        title: "🏆 ผ่านเข้ารอบ 2: Arduino BCG Competition",
+        org: "KMITL ร่วมกับ iMAKE Innovation (ระดับประเทศ)",
+        desc: "แข่งขันออกแบบสร้างนวัตกรรม BCG Innovator ด้วยบอร์ด Arduino Explore IoT Kit"
+      },
+      {
+        title: "🤖 ผ่านเข้ารอบ 2: MakeX Challenge",
+        org: "คณะวิศวกรรมศาสตร์ สจล. (ระดับประเทศ)",
+        desc: "แข่งขันหุ่นยนต์ MakeX Challenge National Robotics Competition"
+      },
+      {
+        title: "⚔️ แข่งขัน Battle Robot & หุ่นยนต์กู้ภัย",
+        org: "ตัวแทนโรงเรียน",
+        desc: "ออกแบบโครงสร้างเหล็ก วางระบบไฟฟ้า และติดตั้งระบบควบคุมวิทยุไร้สายเข้าแข่งขันกับระดับมหาวิทยาลัย"
+      },
+      {
+        title: "📜 Certificate: GitHub for Developer",
+        org: "Borntodev Open Access Academy",
+        desc: "เรียนรู้ระบบ Version Control, GitHub Workflow และการแก้ปัญหาโค้ด"
+      },
+      {
+        title: "🎓 Certificate: K-Engineering Workshop & KU Open House",
+        org: "สจล. (ลาดกระบัง) & ม.เกษตรศาสตร์",
+        desc: "ผ่านการอบรมเชิงปฏิบัติการด้านวิศวกรรมศาสตร์และระบบคอมพิวเตอร์"
       }
     ]
   };
 
   /* =========================================
-     2. RENDER FUNCTIONS
+     RENDER LOGIC
      ========================================= */
   function renderSkills(data) {
     const container = document.getElementById('skills-container');
     container.innerHTML = data.map(category => `
-      <div class="skill-card">
+      <article class="skill-card">
         <h3>${category.category}</h3>
         <span class="ch-domain">${category.domain}</span>
         ${category.items.map(skill => `
@@ -514,14 +605,14 @@
             </div>
           </div>
         `).join('')}
-      </div>
+      </article>
     `).join('');
   }
 
   function renderProjects(data) {
     const container = document.getElementById('project-container');
     container.innerHTML = data.map(proj => `
-      <div class="proj">
+      <article class="proj">
         <div class="proj-top">
           <h3>${proj.title}</h3>
           <div class="proj-stack">
@@ -534,51 +625,56 @@
                 ${proj.links.map(link => `<a href="${link.url}" target="_blank">${link.text}</a>`).join('')}
             </div>
         ` : ''}
-      </div>
+      </article>
     `).join('');
   }
 
-  // Initialize
+  function renderAchievements(data) {
+    const container = document.getElementById('badge-container');
+    container.innerHTML = data.map(item => `
+      <article class="badge-card">
+        <div class="badge-title">${item.title}</div>
+        <span class="badge-org">${item.org}</span>
+        <div class="badge-desc">${item.desc}</div>
+      </article>
+    `).join('');
+  }
+
+  // Initialize Data
   renderSkills(portfolioData.skills);
   renderProjects(portfolioData.projects);
+  renderAchievements(portfolioData.achievements);
 
   /* =========================================
-     3. UI EFFECTS & ANIMATIONS
+     TERMINAL & UI EFFECTS
      ========================================= */
-
-  // Terminal Typing Animation (Fixed cursor logic)
   const lines = [
-    { html: '<span class="prompt">beer@kasetsart:~$</span> <span class="cmd">whoami</span>', delay: 400 },
-    { html: 'beer — computer engineering student', delay: 900 },
-    { html: '<span class="prompt">beer@kasetsart:~$</span> <span class="cmd">cat interests.txt</span>', delay: 1600 },
-    { html: 'software · cybersecurity · hardware · motorcycles', delay: 2200 },
-    { html: '<span class="prompt">beer@kasetsart:~$</span> <span class="cmd">./status --check</span>', delay: 2900 },
-    { html: '[OK] Open to freelance work', delay: 3500 }
+    { html: '<span class="prompt">beer@kasetsart:~$</span> <span class="cmd">whoami</span>', delay: 300 },
+    { html: 'Noppakorn B. (Beer) — 2nd Year Computer Engineering', delay: 750 },
+    { html: '<span class="prompt">beer@kasetsart:~$</span> <span class="cmd">cat interests.txt</span>', delay: 1300 },
+    { html: 'software-dev · embedded-iot · robotics · pentesting', delay: 1850 },
+    { html: '<span class="prompt">beer@kasetsart:~$</span> <span class="cmd">./get-latest-project</span>', delay: 2400 },
+    { html: '[OK] Mala-Thod Order WebApp & Clean Energy PowerBox Loaded.', delay: 2950 }
   ];
   
   const term = document.getElementById('termBody');
-  
-  // Create persistent cursor
   const cursorSpan = document.createElement('span');
   cursorSpan.className = 'cursor';
   
-  lines.forEach((l, index) => {
+  lines.forEach(l => {
     setTimeout(() => {
       const div = document.createElement('div');
       div.className = 'term-line';
       div.innerHTML = l.html;
       term.appendChild(div);
-      
-      // Always move cursor to the end
       term.appendChild(cursorSpan);
       term.scrollTop = term.scrollHeight; 
     }, l.delay);
   });
 
-  // Spotlight Effect (Follows Mouse)
+  // Spotlight Follows Mouse
   const spotlight = document.getElementById('spotlight');
   document.addEventListener('mousemove', (e) => {
-    // ใช้ RequestAnimationFrame เพื่อให้แสงวิ่งสมูทขึ้น ไม่กระตุก
     requestAnimationFrame(() => {
       const x = (e.clientX / window.innerWidth) * 100;
       const y = (e.clientY / window.innerHeight) * 100;
@@ -596,14 +692,9 @@
         observer.unobserve(entry.target); 
       }
     });
-  }, {
-    root: null,
-    threshold: 0.15,
-    rootMargin: "0px 0px -50px 0px"
-  });
+  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
 
   revealElements.forEach(el => revealObserver.observe(el));
-
 </script>
 </body>
 </html>
